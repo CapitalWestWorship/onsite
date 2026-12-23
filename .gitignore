@@ -1,0 +1,22 @@
+# Build output (recreated by build-app.sh / swift build)
+.build/
+build/
+*.app/
+*.dmg
+
+# Xcode / SwiftPM user files
+.swiftpm/
+*.xcodeproj
+DerivedData/
+
+# Never commit keys, certificates or server data
+*.pem
+*.key
+*.p12
+*.crt
+*.cer
+messenger.json
+certificates/
+
+# Mac clutter
+.DS_Store

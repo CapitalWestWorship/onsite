@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f5d8c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="OnSite">
+  <title>OnSite</title>
+  <link rel="manifest" id="manifest-link" href="/api/manifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <!-- iPhone: must be added to the Home Screen before notifications work -->
+  <section id="install" class="screen hidden">
+    <div class="card">
+      <h1 class="org-name">OnSite</h1>
+      <p id="install-invited" class="hidden"><strong>You've been invited!</strong></p>
+      <p>Add this app to your Home Screen first. iPhone only delivers notifications to apps opened from the Home Screen.</p>
+      <ol>
+        <li>Tap the <strong>Share</strong> button <span class="share-icon" aria-hidden="true">⬆︎</span> in Safari.</li>
+        <li>Choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+        <li>Open <strong>OnSite</strong> from your Home Screen and sign in there.</li>
+      </ol>
+      <p class="muted">Requires iOS 16.4 or newer.</p>
+      <button id="install-skip" class="link">Continue in Safari without notifications</button>
+      <p class="muted">Tip: the Share button is the square with an arrow at the bottom (or top) of Safari. You may need to tap <strong>More</strong> to find Add to Home Screen.</p>
+    </div>
+  </section>
+
+  <section id="join" class="screen hidden">
+    <form id="join-form" class="card" autocomplete="off">
+      <h1 class="org-name">OnSite</h1>
+      <p id="join-intro">Enter your name and the channel password you were given.</p>
+      <label id="name-label">Your name
+        <input id="join-name" name="name" maxlength="60" autocomplete="name" placeholder="First and last name">
+      </label>
+      <label id="password-label">Channel password
+        <input id="join-password" name="password" type="password" autocomplete="off">
+      </label>
+      <p id="join-error" class="error" role="alert"></p>
+      <button type="submit" class="primary">Join</button>
+      <div id="open-channels" class="hidden">
+        <p class="muted">Or join an open channel:</p>
+        <div id="open-list" class="open-list"></div>
+      </div>
+      <button type="button" id="join-cancel" class="link hidden">Cancel</button>
+    </form>
+  </section>
+
+  <section id="main" class="screen hidden">
+    <header class="topbar">
+      <select id="channel-select" aria-label="Channel"></select>
+      <button id="menu-button" class="icon-button" aria-label="Menu">⋯</button>
+    </header>
+    <div id="notify-banner" class="banner hidden">
+      <span>Get notified about new messages.</span>
+      <button id="notify-enable" class="primary small">Turn on</button>
+    </div>
+    <div id="offline-banner" class="banner warn hidden">Can't reach the server. You need to be on the church Wi‑Fi.</div>
+    <main id="messages" aria-live="polite"></main>
+    <form id="composer" class="composer">
+      <textarea id="composer-text" rows="1" maxlength="2000" placeholder="Message" aria-label="Message"></textarea>
+      <button type="submit" class="primary">Send</button>
+    </form>
+    <div id="readonly-note" class="composer readonly hidden">Only admins post in this channel.</div>
+  </section>
+
+  <dialog id="menu">
+    <form method="dialog" class="menu">
+      <p id="menu-who" class="muted"></p>
+      <button type="button" id="menu-add">Join another channel</button>
+      <button type="button" id="menu-rename">Change my name</button>
+      <button type="button" id="menu-notify">Turn on notifications</button>
+      <button type="button" id="menu-test">Send me a test notification</button>
+      <button type="button" id="menu-clear" class="danger hidden">Clear this channel's messages</button>
+      <button type="button" id="menu-leave" class="danger">Leave this channel</button>
+      <p id="menu-status" class="muted"></p>
+      <button value="close">Close</button>
+    </form>
+  </dialog>
+</body>
+</html>
